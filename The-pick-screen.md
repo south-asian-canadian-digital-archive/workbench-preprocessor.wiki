@@ -6,7 +6,7 @@ The pick screen opens when you type `organise` with no sheet. It lists the sheet
 
 ## Parts of the screen
 
-- **Google Sheets**: the links that you added. They stay between runs. A new link shows "just pulled". Each link shows the collection name, the number of rows and the identifier range. This helps you identify each batch of one fonds.
+- **Google Sheets**: the links that you added. They stay between runs. A new link shows "just pulled". Each link shows the name of the sheet and its tab, the collection that most rows describe, the number of rows and the identifier range. This helps you identify each batch of one fonds.
 - **Spreadsheets**: the sheets in the current folder.
 - **Sites**: `dev`, `test` and `prod`.
 - **Panel**: the files folder of the selected sheet, the number of files in it, the file name rule and the rows.

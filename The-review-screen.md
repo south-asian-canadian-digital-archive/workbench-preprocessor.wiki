@@ -12,7 +12,7 @@ Later checks run in the background. The status line shows their progress. You ca
 
 ## Views
 
-Press `Tab` to go to the next view, or press `1`, `2` or `3`.
+Press `Tab` or `l` to go to the next view, and `h` to go to the previous view. You can also press `1`, `2` or `3`.
 
 | Key | View | Content |
 |---|---|---|
@@ -89,7 +89,7 @@ The `n` choice for unused files is available only when each file name is an iden
 | `t` | Give a title to a collection that is not in the sheet and not on the site. |
 | `w` | Write the bundle. |
 | `i` | Write the bundle and ingest it. |
-| `Tab` | Next view. |
+| `Tab`, `l` / `h` | Next view / previous view. |
 | Esc | Stop the check that runs, or go back to the pick screen. |
 
 organise does not check again until you press `c`. `w` and `i` show only when these conditions are true:
