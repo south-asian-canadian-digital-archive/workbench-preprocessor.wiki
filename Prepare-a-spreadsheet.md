@@ -32,7 +32,7 @@ Some columns have special rules:
 
 | Column | Rule |
 |---|---|
-| `lcsh_identifier` | Pairs with `lcsh_terms`, value by value. If the counts are equal, organise uses the identifiers and gets each heading from id.loc.gov. If they are not equal, organise uses the headings and shows a warning. |
+| `lcsh_identifier` | Pairs with `lcsh_terms`, value by value, in the same sequence. organise looks up each identifier at id.loc.gov. If its heading agrees with the heading beside it in `lcsh_terms`, organise uses the identifier (the LC form of the heading and its link). If it does not agree, organise uses the heading from the sheet and shows a warning about the identifier. If the counts are not equal, organise uses the headings and shows a warning. |
 | `fondsCollectionTitle` | The title for a collection that is not in the sheet and not on the site. |
 | `accessIdentifier` | The access file name without its extension. |
 | `file` | The access file name. |

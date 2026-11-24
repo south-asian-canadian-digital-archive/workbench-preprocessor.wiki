@@ -30,6 +30,8 @@ organise changes these common date forms to EDTF:
 
 organise looks for each value in all the vocabularies that the field allows. A new term goes to the vocabulary that `sacda.toml` names for the field.
 
+organise sends all the values of the sheet to the site in one request (the `sacda_organise` module, `/api/organise/term-matches`). The site returns the terms that each value could be, and organise chooses with its own rules. organise does not download the vocabularies. If the site does not have the module, organise downloads the vocabularies, as before.
+
 For a new term, organise looks for an authority link:
 
 - for subjects: the LCSH heading
