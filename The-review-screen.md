@@ -74,6 +74,10 @@ The `n` choice for unused files is available only when each file name is an iden
 
 ## Keys
 
+The footer shows only the keys that you can use now. Press `?` to see all of them.
+
+![The list of keys](https://raw.githubusercontent.com/south-asian-canadian-digital-archive/workbench-preprocessor/main/docs/screenshots/15-help.png)
+
 | Key | Action |
 |---|---|
 | `y` | Use the fix. |
@@ -87,6 +91,8 @@ The `n` choice for unused files is available only when each file name is an iden
 | `s` | Change the rows. See [The pick screen](The-pick-screen#part-of-a-sheet). |
 | `f` | Change the files folder. organise reads the sheet again. |
 | `t` | Give a title to a collection that is not in the sheet and not on the site. |
+| `u` | Choose what to change on the items that are already on the site. See [Items already on the site](#items-already-on-the-site). |
+| `?` | Show all the keys. Any key closes the list. |
 | `w` | Write the bundle. |
 | `i` | Write the bundle and ingest it. |
 | `Tab`, `l` / `h` | Next view / previous view. |
@@ -101,6 +107,29 @@ organise does not check again until you press `c`. `w` and `i` show only when th
 ![Ready to write](https://raw.githubusercontent.com/south-asian-canadian-digital-archive/workbench-preprocessor/main/docs/screenshots/08-ready.png)
 
 When you change the rows with `s`, organise uses the sheet and the site data that it has. This takes about one second. Your decisions stay with their rows, by identifier.
+
+## Items already on the site
+
+Identifiers are unique. organise does not make an item again if it is already on the site. It skips that row. Thus you can check a sheet again after an ingest stops, and the next ingest continues with the rows that remain.
+
+### Missing media
+
+organise looks at the media of each item that is on the site. If an item has no media and its file is in the files folder, a finding asks: "upload it to them?". Press `y` to upload the file to the item.
+
+organise looks only at items with one file. A compound item has its files on its parts.
+
+### Update fields or media
+
+Press `u` to open the panel. Select what to change, then press Enter:
+
+![The panel for items already on the site](https://raw.githubusercontent.com/south-asian-canadian-digital-archive/workbench-preprocessor/main/docs/screenshots/13-update-existing.png)
+
+- **Replace their media**: organise deletes the media of each item and uploads the file from the files folder. Only items with one file, and with the file in the folder, change.
+- **Fields**: organise overwrites each selected field with the value in the sheet. An empty cell in the sheet clears the field on the site.
+
+Press `c` to check again. Then write or ingest as usual. The ingest runs Workbench's `update`, `delete_media_by_node` and `add_media` tasks after the new items.
+
+On the command line, use `--update <columns>` (or `--update all`), `--replace-media` and `--add-missing-media`.
 
 ## After you write
 

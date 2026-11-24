@@ -11,6 +11,9 @@ organise writes the bundle to `ingest-<collection>-<site>/`, next to the sheet. 
 | `terms-<vocab>.csv` and its config | The new terms of one vocabulary. There is one pair for each vocabulary with new terms. |
 | `components.csv` and its config | The collection and its components, parents first. |
 | `items.csv` and its config | The items. They run as the secondary task of the components. |
+| `update.csv` and its config | Fields to overwrite on items already on the site. |
+| `delete-media.csv` and its config | Items whose media organise replaces. |
+| `add-media-<type>.csv` and its config | Files to upload to items already on the site, one job for each media type. |
 | `skipped-rows.csv` | The rows that organise skipped, with the reason. |
 | `unmatched-files.csv` | The files that no row uses. |
 
@@ -27,6 +30,7 @@ All logs are in `g/logs/organise/`.
 | `<bundle>-checksums.csv` | One row for each uploaded file, with its checksum result. |
 | `<bundle>-new-nodes.csv` | The new nodes, with their links. |
 | `<bundle>-error-report.txt` | The debug report of a failed ingest. |
+| `<bundle>-rollback.log` | The Workbench log of a rollback. |
 
 ## Other files
 

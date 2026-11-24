@@ -44,9 +44,16 @@ Workbench reads the fields of a vocabulary from its form display (`core.entity_f
 
 The site config must include that form display. Ask the site admin to deploy it. Then press `r`.
 
+## Files on the site have the full path as their name
+
+Versions before 0.2.15 gave Workbench Windows paths with `\`. Drupal then named each file after its whole path, and derivatives failed. Update organise. To fix the items that have bad names, check the sheet again, press `u` and select "Replace their media".
+
 ## The ingest stopped partway
 
-What Workbench created stays on the site. The rollback files are in `g/rollback/`. Run the ingest again. organise skips the items and terms that are on the site already.
+What Workbench created stays on the site. You have two choices:
+
+- **Continue**: check the sheet again and ingest. organise skips the items that are on the site. It offers to upload the files of items that have no media.
+- **Undo**: press `r` on the ingest screen. See [Roll back](The-ingest-screen#roll-back).
 
 ## The ingest failed
 

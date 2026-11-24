@@ -30,7 +30,13 @@ The screen shows the Workbench output in a pane, and a progress bar at the botto
 | End, `G` | Go to the end and follow the output. |
 | `q`, Esc, Ctrl-C | Stop the ingest. organise asks y/n first. |
 
-When you stop an ingest, organise stops Workbench and all its processes. What Workbench created stays on the site. The rollback files are in `g/rollback/`.
+When you stop an ingest, organise stops Workbench and all its processes. What Workbench created stays on the site until you roll it back. See [Roll back](#roll-back).
+
+### Pauses and stalls
+
+When the site answers slowly, Workbench pauses for some seconds (`adaptive_pause` in the config). The bar shows "site slow: Workbench paused" and the number of pauses. The stats panel shows the total.
+
+The time left comes from the pace of the records done. If no record comes for a long time, the bar shows "waiting on the site" and the time since the last record.
 
 ## When the ingest ends
 
@@ -67,6 +73,30 @@ Press `c` to copy a debug report. organise also saves it as `<bundle>-error-repo
 - the last 50 error lines
 - the config of the step, with the username and password removed
 - the CSV header and the first three rows
+
+## Roll back
+
+After an ingest stops, fails or ends, press `r`. A panel lists what this ingest created:
+
+- new terms, for each vocabulary
+- collections, series and files
+- items, with their media and files
+
+![The rollback panel](https://raw.githubusercontent.com/south-asian-canadian-digital-archive/workbench-preprocessor/main/docs/screenshots/12-rollback.png)
+
+At the start, organise selects all groups. Press Space to change a group, `a` to select all, and Enter to continue. organise asks "Delete … from <site>? y". Press `y` to delete.
+
+organise keeps the dependencies:
+
+- If you select collections, it also selects their items.
+- If you select terms, it also selects all the nodes, because the nodes use the terms.
+- If you clear items, it also clears collections and terms.
+
+organise deletes items first, then collections, series and files, then terms. It uses the Workbench rollback files for the nodes. Media and files go with them. It deletes terms through the REST API of the site, but only if the name and the vocabulary did not change. If a group fails, organise stops and does not delete the groups that depend on it. Press `r` again to retry.
+
+![A rollback that ended](https://raw.githubusercontent.com/south-asian-canadian-digital-archive/workbench-preprocessor/main/docs/screenshots/14-rollback-done.png)
+
+Press `q` two times to stop a rollback. The log is `g/logs/organise/<bundle>-rollback.log`.
 
 ## Checksums
 

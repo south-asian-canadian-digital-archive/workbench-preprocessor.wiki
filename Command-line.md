@@ -25,6 +25,9 @@ With no arguments in a terminal, organise opens the [pick screen](The-pick-scree
 | `--collection-title <TITLE>` | The title for a collection that is not in the sheet and not on the site. |
 | `--accept-suggestions` | Use all suggestions, not only the safe fixes. |
 | `--keep-unpaired` | Ingest rows without files and files without rows. The default skips them and lists them in the bundle. |
+| `--update <COLUMNS>` | Items already on the site: overwrite these fields from the sheet. Use commas between columns, or `all`. |
+| `--replace-media` | Items already on the site: replace their media with the file in the files folder. |
+| `--add-missing-media` | Items already on the site with no media: upload their file from the files folder. |
 | `--plain` | Do not open the screen. Print the report, and write the bundle if no problem remains. |
 | `--ingest` | Ingest the bundle after organise writes it. |
 | `--yes` | Do not ask to type the site name for prod. |

@@ -13,6 +13,8 @@ The pick screen opens when you type `organise` with no sheet. It lists the sheet
 
 ## Keys
 
+The footer shows only the main keys. Press `?` to see all of them.
+
 | Key | Action |
 |---|---|
 | ↑ ↓ | Select a sheet. |
@@ -24,6 +26,7 @@ The pick screen opens when you type `organise` with no sheet. It lists the sheet
 | `m` | Change the file name rule: "file column" or "identifier only". See [Prepare a spreadsheet](Prepare-a-spreadsheet#access-files). |
 | `s` | Select which rows to use. See [Part of a sheet](#part-of-a-sheet). |
 | `c` | List the temporary files. Press Enter to delete them. |
+| `?` | Show all the keys. |
 | `q` | Quit. |
 
 ![The files folder box](https://raw.githubusercontent.com/south-asian-canadian-digital-archive/workbench-preprocessor/main/docs/screenshots/02-files-folder.png)
