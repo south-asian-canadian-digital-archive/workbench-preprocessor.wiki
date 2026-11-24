@@ -124,8 +124,8 @@ Press `u` to open the panel. Select what to change, then press Enter:
 
 ![The panel for items already on the site](https://raw.githubusercontent.com/south-asian-canadian-digital-archive/workbench-preprocessor/main/docs/screenshots/13-update-existing.png)
 
-- **Replace their media**: organise deletes the media of each item and uploads the file from the files folder. Only items with one file, and with the file in the folder, change.
-- **Fields**: organise overwrites each selected field with the value in the sheet. An empty cell in the sheet clears the field on the site.
+- **Replace their media**: organise uploads the file from the files folder to each item first. Then it deletes the old media and its derivatives. If one upload fails, organise keeps all the old media. Only items with one file, and with the file in the folder, change.
+- **Fields**: organise overwrites each selected field with the value in the sheet. Workbench skips an empty cell, so the field on the site stays as it is. Before the update, organise saves the current values to `g/logs/organise/<bundle>-update-backup-<time>.csv`. You cannot roll back an update, but you can give that file to Workbench to put the old values back.
 
 Press `c` to check again. Then write or ingest as usual. The ingest runs Workbench's `update`, `delete_media_by_node` and `add_media` tasks after the new items.
 

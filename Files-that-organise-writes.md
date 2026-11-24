@@ -12,8 +12,8 @@ organise writes the bundle to `ingest-<collection>-<site>/`, next to the sheet. 
 | `components.csv` and its config | The collection and its components, parents first. |
 | `items.csv` and its config | The items. They run as the secondary task of the components. |
 | `update.csv` and its config | Fields to overwrite on items already on the site. |
-| `delete-media.csv` and its config | Items whose media organise replaces. |
 | `add-media-<type>.csv` and its config | Files to upload to items already on the site, one job for each media type. |
+| `delete-old-media.csv` and its config | The old media of items whose media organise replaces. This step runs last, and only if every upload worked. |
 | `skipped-rows.csv` | The rows that organise skipped, with the reason. |
 | `unmatched-files.csv` | The files that no row uses. |
 
@@ -31,6 +31,7 @@ All logs are in `g/logs/organise/`.
 | `<bundle>-new-nodes.csv` | The new nodes, with their links. |
 | `<bundle>-error-report.txt` | The debug report of a failed ingest. |
 | `<bundle>-rollback.log` | The Workbench log of a rollback. |
+| `<bundle>-update-backup-<time>.csv` | The values that an update overwrote, in Workbench CSV form. |
 
 ## Other files
 
