@@ -1,0 +1,57 @@
+# Troubleshooting
+
+## organise: command not found
+
+Run the setup script again. See [Install and update](Install-and-update). Then open a new terminal.
+
+## doctor: "no credentials-….yml - skipped"
+
+The credentials file of that site is not in `g/`. Get it from the SACDA admin. You need it only for the sites that you use.
+
+## doctor: uv is not on PATH
+
+Run the setup script again. It installs uv.
+
+## JSON:API is off
+
+organise reads the site through JSON:API. `organise doctor` shows how to enable it. Ask the site admin.
+
+## Login fails with 403
+
+Drupal blocks a login after too many failed attempts (flood control). Wait, or ask the site admin to clear the block. Then make sure that the credentials file is correct.
+
+## The Google Sheet does not download
+
+Share the sheet as "anyone with the link". Then press `u` and paste the link again.
+
+## "folder not found" for the files folder
+
+Press `f` on the pick screen or the review screen. Select the folder that holds the access files. organise reads the sheet again.
+
+## A file is too large
+
+Each site has an upload limit (`max_upload_mb`). Dev stops at 100 MB. Make a smaller access file, or ingest the file on a different site.
+
+## id.loc.gov lookups fail
+
+id.loc.gov limits the number of requests. organise does not try again in the same run. Wait some minutes, then press `r`.
+
+## field_authority_link
+
+The error says that Workbench cannot see `field_authority_link` on a vocabulary.
+
+Workbench reads the fields of a vocabulary from its form display (`core.entity_form_display.taxonomy_term.<vocab>.default`). If the site has no form display for the vocabulary, Workbench sees no fields. Then the terms job fails with `KeyError: 'field_authority_link'`.
+
+The site config must include that form display. Ask the site admin to deploy it. Then press `r`.
+
+## The ingest stopped partway
+
+What Workbench created stays on the site. The rollback files are in `g/rollback/`. Run the ingest again. organise skips the items and terms that are on the site already.
+
+## The ingest failed
+
+Press `c` on the error panel. Send the debug report to the SACDA admin. The report is also in `g/logs/organise/<bundle>-error-report.txt`.
+
+## I cannot select text in the terminal
+
+The screen uses the mouse. Hold Shift (or Option) while you drag.

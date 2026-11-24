@@ -1,0 +1,39 @@
+# Files that organise writes
+
+## The bundle
+
+organise writes the bundle to `ingest-<collection>-<site>/`, next to the sheet. It uses the templates in `g/config/templates/`.
+
+| File | Content |
+|---|---|
+| `bundle.toml` | The steps, in sequence. |
+| `precheck-report.txt` | The findings and the fixes that organise used. |
+| `terms-<vocab>.csv` and its config | The new terms of one vocabulary. There is one pair for each vocabulary with new terms. |
+| `components.csv` and its config | The collection and its components, parents first. |
+| `items.csv` and its config | The items. They run as the secondary task of the components. |
+| `skipped-rows.csv` | The rows that organise skipped, with the reason. |
+| `unmatched-files.csv` | The files that no row uses. |
+
+The `field_authority_link` column is in a terms CSV only when one or more terms have a link.
+
+## Logs
+
+All logs are in `g/logs/organise/`.
+
+| File | Content |
+|---|---|
+| `<bundle>-output.log` | All the output that the ingest screen showed. |
+| `<bundle>-<step>.log` | The Workbench log of one step. |
+| `<bundle>-checksums.csv` | One row for each uploaded file, with its checksum result. |
+| `<bundle>-new-nodes.csv` | The new nodes, with their links. |
+| `<bundle>-error-report.txt` | The debug report of a failed ingest. |
+
+## Other files
+
+| Path | Content |
+|---|---|
+| `g/rollback/` | The Workbench rollback files. |
+| `sheets.json` (next to the settings file) | The Google Sheets links, and the files folder, file name rule and rows of each sheet. |
+| The cache folder | Downloaded Google Sheets and id.loc.gov results. Press `c` on the pick screen to delete them. |
+
+organise never deletes bundles, logs or rollback files.
