@@ -26,7 +26,7 @@ Share the sheet as "anyone with the link". Then press `u` and paste the link aga
 
 ## "folder not found" for the files folder
 
-Press `f` on the pick screen or the review screen. Select the folder that holds the access files. organise reads the sheet again.
+Press `f` on the pick screen or the review screen. Click **Browse…** and select the folder that holds the access files. organise reads the sheet again.
 
 ## A file is too large
 

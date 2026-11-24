@@ -20,7 +20,7 @@ The pick screen opens when you type `organise` with no sheet. It lists the sheet
 | Enter | Check the selected sheet against the selected site. |
 | `u` | Add a Google Sheets link. organise downloads the sheet immediately. |
 | `x` | Remove the selected Google Sheets link. |
-| `f` | Set the files folder of the selected sheet. Type the path, or drag the folder into the window. |
+| `f` | Set the files folder of the selected sheet. See [The files folder box](#the-files-folder-box). |
 | `m` | Change the file name rule: "file column" or "identifier only". See [Prepare a spreadsheet](Prepare-a-spreadsheet#access-files). |
 | `s` | Select which rows to use. See [Part of a sheet](#part-of-a-sheet). |
 | `c` | List the temporary files. Press Enter to delete them. |
@@ -31,6 +31,18 @@ The pick screen opens when you type `organise` with no sheet. It lists the sheet
 organise records the files folder, the file name rule and the rows for each sheet. The record is `sheets.json`, next to the organise settings file. `organise doctor` shows where the settings file is.
 
 The panel counts the files in the background. A large folder can take some seconds.
+
+## The files folder box
+
+Press `f` to open the box. You can set the folder in three ways:
+
+- **Browse…**: click the button, or press Ctrl+O. The folder window of your system opens. Select the folder. organise uses it immediately. The window can open behind the terminal.
+- **Type**: type the path. A relative path starts in the folder where you started organise. Press `Tab` to complete a folder name. If more than one folder matches, the box lists them. Type more letters, then press `Tab` again.
+- **Drag**: drag the folder from Finder or Explorer into the terminal window.
+
+The box shows the full path. A green line means that the folder exists. Press Enter to use it. Leave the box empty and press Enter to use `access` next to the sheet.
+
+On Linux, the folder window needs `zenity` or `kdialog`, and a desktop. Over SSH, type the path.
 
 ## Part of a sheet
 
