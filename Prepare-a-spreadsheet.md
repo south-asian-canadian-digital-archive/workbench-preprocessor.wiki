@@ -32,7 +32,7 @@ Some columns have special rules:
 
 | Column | Rule |
 |---|---|
-| `lcsh_identifier` | Gives LC links to the headings in `lcsh_terms`. organise looks up each identifier at id.loc.gov and pairs it with the heading in `lcsh_terms` that agrees with it, in any position. A paired heading gets the LC form and its link. organise keeps every heading that you wrote. It skips an identifier that agrees with no heading, or that id.loc.gov does not know, and shows a warning. If the counts are not equal, organise uses the headings and shows a warning. |
+| `lcsh_identifier` | Gives authority links to the headings in `lcsh_terms`. organise always ingests the headings in `lcsh_terms` as you wrote them. For each heading, organise looks for an identifier in the same row whose LC heading agrees with it, in any position. That identifier gives the link of the heading when organise makes it as a new term. organise does not use an identifier that agrees with no heading, and shows a warning. If a row has identifiers but no `lcsh_terms`, organise uses the headings of the identifiers. |
 | `fondsCollectionTitle` | The title for a collection that is not in the sheet and not on the site. |
 | `accessIdentifier` | The access file name without its extension. |
 | `file` | The access file name. |
