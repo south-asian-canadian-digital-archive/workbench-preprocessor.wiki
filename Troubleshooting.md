@@ -48,6 +48,12 @@ The site config must include that form display. Ask the site admin to deploy it.
 
 Versions before 0.2.15 gave Workbench Windows paths with `\`. Drupal then named each file after its whole path, and derivatives failed. Update organise. To fix the items that have bad names, check the sheet again, press `u` and select "Replace their media".
 
+## "STOPPED - nothing was ingested: ... are already on ..."
+
+The bundle is older than an earlier ingest. If organise ran it, it would make duplicates. Check the sheet again (also after an ingest that stopped partway). organise leaves out the items on the site and offers to upload files to items that have none. Then ingest.
+
+Before each ingest, organise also reads the media of each item that is to get a file. If an item has media now, organise leaves it out. It does not upload a second copy.
+
 ## "Media for ... not created"
 
 The item is on the site, but its file is not. Often the firewall in front of prod blocked the upload. Run:
