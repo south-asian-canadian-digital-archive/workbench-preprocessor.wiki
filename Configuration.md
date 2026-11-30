@@ -21,6 +21,7 @@ Each site has these keys:
 - `thesaurus_vocabulary`: the vocabulary for SACDA thesaurus terms (`sacda_thesaurus`)
 - `max_upload_mb`: the largest file that the site accepts
 - `confirm`: ask for the site name before an ingest
+- `waf_reencode`: the firewall check before an ingest. See [Firewall check](#firewall-check).
 
 ### Ingest defaults
 
@@ -45,6 +46,32 @@ organise looks for existing terms in all vocabularies that the field allows. `vo
 ### Aliases
 
 `[aliases]` maps old sheet headers to field names. organise uses the aliases first. It reports each rename, so you can change the sheet.
+
+### Firewall check
+
+The firewall in front of prod (F5 Distributed Cloud) blocks some JPEG files. The firewall finds a pattern in the image data. The pattern is not in the metadata. When the firewall blocks a file, Workbench creates the item without its media.
+
+`waf_reencode` tells organise what to do before an ingest:
+
+| Value | Action |
+|---|---|
+| `auto` | Send each JPEG to the site one time, without a login. Save each blocked JPEG again, and upload the copy. This is the value for prod. |
+| `probe-only` | Send each JPEG one time. List the blocked JPEGs, and stop the ingest if there are blocked JPEGs. |
+| `off` | Do not check. This is the default. |
+
+You can set `waf_reencode` for one site (`[sites.prod]`) or for all sites (`[ingest]`). The site value is used first.
+
+How the check works:
+
+1. organise sends the JPEG to the same address as Workbench: `/file/upload/media/image/field_media_image`. It does not send a login, so Drupal does not save the file.
+2. If the answer is the block page of the firewall, the JPEG is blocked. organise records the support ID of the block page.
+3. organise saves the JPEG again at quality 95 into `reencoded/` in the bundle folder. It copies all metadata (EXIF, XMP, ICC profile, IPTC, comments) without a change. It does not turn the image. Then it sends the copy.
+4. If the firewall blocks the copy, organise tries quality 92 and then 90. If the firewall blocks all three copies, the ingest stops before it starts. organise never uploads the original file in place of a copy.
+5. The bundle CSVs then name the copy. `reencoded/manifest.csv` records the original, the copy, the md5 checksum of each, the quality and the support IDs.
+
+organise sends only JPEG files. organise can fix only JPEG files, and it must send all of a file for the check. Other files that the firewall blocks fail in the ingest. Use `organise repair-media` for them (see [Command line](Command-line)).
+
+The checks go one at a time, with a short pause between them, because the site has few PHP workers. organise records each JPEG that passes in `g/logs/organise/<site>-firewall-passed.txt` (md5 checksum and size). It does not send that JPEG again before an ingest. `organise repair-media` sends the failed files again in all cases. If the firewall rules change, delete this file. If the site does not answer 5 checks in sequence, the ingest stops. To skip the check for one ingest, use `--no-firewall-check`.
 
 ## config/schema.toml
 

@@ -6,9 +6,10 @@ The ingest screen opens when you press `i`, use `--ingest` or run `organise inge
 
 organise runs Workbench for each step in `bundle.toml`:
 
-1. Workbench `--check` on each step. If a check fails, Workbench writes nothing to the site.
-2. One terms job for each vocabulary with new terms.
-3. The components job. The items job runs as its secondary task.
+1. The [firewall check](Configuration#firewall-check) of the JPEGs, on sites that have `waf_reencode`. If a JPEG stays blocked, the ingest stops here.
+2. Workbench `--check` on each step. If a check fails, Workbench writes nothing to the site.
+3. One terms job for each vocabulary with new terms.
+4. The components job. The items job runs as its secondary task.
 
 Items refer to terms by name. Workbench cannot add terms during the items job (`allow_adding_terms: false`). For this reason, the terms jobs run first.
 

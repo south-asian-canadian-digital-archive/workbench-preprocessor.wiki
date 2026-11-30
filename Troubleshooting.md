@@ -48,6 +48,21 @@ The site config must include that form display. Ask the site admin to deploy it.
 
 Versions before 0.2.15 gave Workbench Windows paths with `\`. Drupal then named each file after its whole path, and derivatives failed. Update organise. To fix the items that have bad names, check the sheet again, press `u` and select "Replace their media".
 
+## "Media for ... not created"
+
+The item is on the site, but its file is not. Often the firewall in front of prod blocked the upload. Run:
+
+```
+organise repair-media <bundle-folder>
+organise ingest <bundle-folder>/repair-media
+```
+
+The first command finds the failed files in the logs, checks them at the firewall, and saves blocked JPEGs again. The second command adds the files to their items. If the firewall blocks a file that is not a JPEG, organise shows its support ID. Send the support ID to UFV IT and ask for a firewall exclusion.
+
+## "the site firewall still blocks ... JPEG(s)"
+
+organise saved the JPEG again at quality 95, 92 and 90, and the firewall blocked each copy. Nothing was ingested. Send the support IDs from the message to UFV IT and ask for a firewall exclusion. organise does not upload the original file in place of a copy.
+
 ## The ingest stopped partway
 
 What Workbench created stays on the site. You have two choices:
