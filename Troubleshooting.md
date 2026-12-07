@@ -16,7 +16,9 @@ Run the setup script again. It installs uv.
 
 organise reads the site through JSON:API. `organise doctor` shows how to enable it. Ask the site admin.
 
-organise also shows "JSON:API is off" and "didn't accept the username/password" when the site is down. For example, Cloudflare answers dev with error 1033 when the tunnel stops. Open the site in a browser first. If the site does not open, wait or ask the site admin.
+## "… is down: it answered 5xx"
+
+The site did not answer, or answered with a server error. For example, Cloudflare answers dev with error 530 (1033) when the tunnel stops. organise did not check JSON:API or the login. `organise doctor` shows "login not checked (the site didn't answer)". Open the site in a browser. If the site does not open, wait or ask the site admin.
 
 ## Login fails with 403
 

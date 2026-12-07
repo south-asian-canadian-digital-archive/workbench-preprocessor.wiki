@@ -23,9 +23,11 @@ Before each ingest, organise reads the site again. This prevents duplicates when
 2. If one or more of them are on the site, the ingest stops before Workbench starts. The error panel shows "STOPPED - nothing was ingested", with the identifiers and node numbers.
 3. organise looks at the items that are to get a file. If an item has media now, organise removes it from the `add-media-<type>.csv` of the bundle, so the item does not get a second copy. The output shows "… of them have media now - left out, so no second copy is uploaded". If no item remains, the output shows "Nothing left to do - every item that was to get a file has media already."
 
-organise does not do step 3 when the bundle replaces media.
+When the bundle replaces media, organise expects the media that the bundle deletes. Only other media counts. If organise leaves out an item, it also keeps the old media of that item. It does not delete media from an item that gets no new file.
 
 If organise cannot read the site, or has no login for it, the ingest also stops. Nothing is ingested. Try again later.
+
+When organise stops an ingest before Workbench starts, the panel title is "Ingest stopped". When a Workbench step fails, the title is "Workbench stopped".
 
 ![The ingest stopped: the bundle is out of date](https://raw.githubusercontent.com/south-asian-canadian-digital-archive/workbench-preprocessor/main/docs/screenshots/18-stopped.png)
 

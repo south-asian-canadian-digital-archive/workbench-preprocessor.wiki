@@ -13,7 +13,7 @@ With no arguments in a terminal, organise opens the [pick screen](The-pick-scree
 | `organise <sheet>` | Check the sheet and open the review screen. |
 | `organise doctor` | Check this computer and each site. |
 | `organise ingest <bundle-folder>` | Show the plan of the bundle and ask `Ingest into <site>? [y/N]`. Then run the bundle through Workbench. All `--check` runs come first. See [Ingest a bundle](#ingest-a-bundle). |
-| `organise repair-media <bundle-folder>` | After an ingest with "Media for ... not created": write `repair-media/` in the bundle folder. That bundle adds the failed files to their items. It does not make the items again. organise checks the failed files at the firewall first, and saves blocked JPEGs again. It does this check also on a site with `waf_reencode = off`. Then run `organise ingest <bundle-folder>/repair-media`. |
+| `organise repair-media <bundle-folder>` | After an ingest with "Media for ... not created": write `repair-media/` in the bundle folder. That bundle adds the failed files to their items. It does not make the items again. organise checks the failed files at the firewall first, and saves blocked JPEGs again. It does this check also on a site with `waf_reencode = off`. With `--no-firewall-check`, it does not do the check. Then run `organise ingest <bundle-folder>/repair-media`. |
 
 ## Options for a sheet
 
