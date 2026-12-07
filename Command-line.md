@@ -12,8 +12,8 @@ With no arguments in a terminal, organise opens the [pick screen](The-pick-scree
 |---|---|
 | `organise <sheet>` | Check the sheet and open the review screen. |
 | `organise doctor` | Check this computer and each site. |
-| `organise ingest <bundle-folder>` | Run a bundle through Workbench. All `--check` runs come first. |
-| `organise repair-media <bundle-folder>` | After an ingest with "Media for ... not created": write `repair-media/` in the bundle folder. That bundle adds the failed files to their items. It does not make the items again. organise checks the failed files at the firewall first, and saves blocked JPEGs again. Then run `organise ingest <bundle-folder>/repair-media`. |
+| `organise ingest <bundle-folder>` | Show the plan of the bundle and ask `Ingest into <site>? [y/N]`. Then run the bundle through Workbench. All `--check` runs come first. See [Ingest a bundle](#ingest-a-bundle). |
+| `organise repair-media <bundle-folder>` | After an ingest with "Media for ... not created": write `repair-media/` in the bundle folder. That bundle adds the failed files to their items. It does not make the items again. organise checks the failed files at the firewall first, and saves blocked JPEGs again. It does this check also on a site with `waf_reencode = off`. Then run `organise ingest <bundle-folder>/repair-media`. |
 
 ## Options for a sheet
 
@@ -32,7 +32,7 @@ With no arguments in a terminal, organise opens the [pick screen](The-pick-scree
 | `--plain` | Do not open the screen. Print the report, and write the bundle if no problem remains. |
 | `--ingest` | Ingest the bundle after organise writes it. |
 | `--no-firewall-check` | Do not do the [firewall check](Configuration#firewall-check) of the JPEGs before the ingest. |
-| `--yes` | Do not ask to type the site name for prod. |
+| `--yes` | Do not ask to type the site name for prod. Only with `--plain`: the screen always asks. |
 | `--files-by-identifier` | Ignore the file column. Each access file is `<identifier>.<ext>`. |
 | `--only <SPEC>` | Use only some rows. See [Part of a sheet](The-pick-screen#part-of-a-sheet). |
 | `--offline` | Do not connect to the site. organise checks only the structure. It does not write a bundle. |
@@ -52,8 +52,23 @@ With no arguments in a terminal, organise opens the [pick screen](The-pick-scree
 |---|---|
 | `--check-only` | Run only the Workbench checks. Workbench writes nothing to the site. The firewall check does not run. |
 | `--no-firewall-check` | Do not do the [firewall check](Configuration#firewall-check) of the JPEGs. |
-| `--yes` | Do not ask to type the site name for prod. |
+| `--yes` | Do not ask before the ingest: no y/N question, and no site name for prod. |
 | `--g <DIR>` | The path to the `g/` folder. |
+
+## Ingest a bundle
+
+`organise ingest <bundle-folder>` first prints the plan of the bundle:
+
+![organise ingest asks before it starts](https://raw.githubusercontent.com/south-asian-canadian-digital-archive/workbench-preprocessor/main/docs/screenshots/19-ingest-cli-plan.png)
+
+- when organise wrote the bundle, for example "just now" or "3 days ago"
+- the site and the sheet
+- what the ingest creates
+- the items already on the site that it updates or gives a file
+
+Then it asks `Ingest into <site>? [y/N]`. Type `y` to start. For prod, it asks you to type the site name instead. `--yes` skips the question. `--check-only` does not ask.
+
+An old bundle can be out of date. Before it creates anything, the ingest reads the site again. If anything that the bundle creates is on the site already, the ingest stops with "STOPPED - nothing was ingested". Check the sheet again to write a new bundle. See [The ingest screen](The-ingest-screen#steps-of-an-ingest).
 
 ## Examples
 

@@ -6,13 +6,30 @@ The ingest screen opens when you press `i`, use `--ingest` or run `organise inge
 
 organise runs Workbench for each step in `bundle.toml`:
 
-1. The duplicate check. organise reads the site again. If a collection, series or item that the bundle creates is on the site already, the ingest stops. If an item that is to get a file has media now, organise leaves that item out. If organise cannot read the site, the ingest stops.
+1. The duplicate check. See [Duplicate check](#duplicate-check).
 2. The [firewall check](Configuration#firewall-check) of the JPEGs, on sites that have `waf_reencode`. If a JPEG stays blocked, the ingest stops here.
 3. Workbench `--check` on each step. If a check fails, Workbench writes nothing to the site.
 4. One terms job for each vocabulary with new terms.
 5. The components job. The items job runs as its secondary task.
+6. For [items already on the site](The-review-screen#items-already-on-the-site): the `update` job, one `add-media-<type>` job for each media type, and the `delete-old-media` job.
 
 Items refer to terms by name. Workbench cannot add terms during the items job (`allow_adding_terms: false`). For this reason, the terms jobs run first.
+
+### Duplicate check
+
+Before each ingest, organise reads the site again. This prevents duplicates when a bundle is old, for example after an earlier ingest of the same sheet. The check runs from the screen, from `--ingest` and from `organise ingest`. It does not run with `--check-only`.
+
+1. organise lists the identifiers of all collections, series and items that the bundle creates. The output shows `Checking that none of the … new collection(s)/series/item(s) is on <site> already ...`.
+2. If one or more of them are on the site, the ingest stops before Workbench starts. The error panel shows "STOPPED - nothing was ingested", with the identifiers and node numbers.
+3. organise looks at the items that are to get a file. If an item has media now, organise removes it from the `add-media-<type>.csv` of the bundle, so the item does not get a second copy. The output shows "… of them have media now - left out, so no second copy is uploaded". If no item remains, the output shows "Nothing left to do - every item that was to get a file has media already."
+
+organise does not do step 3 when the bundle replaces media.
+
+If organise cannot read the site, or has no login for it, the ingest also stops. Nothing is ingested. Try again later.
+
+![The ingest stopped: the bundle is out of date](https://raw.githubusercontent.com/south-asian-canadian-digital-archive/workbench-preprocessor/main/docs/screenshots/18-stopped.png)
+
+When the ingest stops this way, do not run the bundle again. Check the sheet again. organise then leaves out what is on the site, and offers to upload files to items that have none.
 
 ## While the ingest runs
 
@@ -32,7 +49,7 @@ The screen shows the Workbench output in a pane, and a progress bar at the botto
 | End, `G` | Go to the end and follow the output. |
 | `q`, Esc, Ctrl-C | Stop the ingest. organise asks y/n first. |
 
-When you stop an ingest, organise stops Workbench and all its processes. What Workbench created stays on the site until you roll it back. See [Roll back](#roll-back).
+When you stop an ingest, organise stops Workbench and all its processes. What Workbench created stays on the site until you roll it back. See [Roll back](#roll-back). To continue later, check the sheet again. organise skips what the stopped ingest created.
 
 ### Pauses and stalls
 

@@ -16,6 +16,8 @@ Run the setup script again. It installs uv.
 
 organise reads the site through JSON:API. `organise doctor` shows how to enable it. Ask the site admin.
 
+organise also shows "JSON:API is off" and "didn't accept the username/password" when the site is down. For example, Cloudflare answers dev with error 1033 when the tunnel stops. Open the site in a browser first. If the site does not open, wait or ask the site admin.
+
 ## Login fails with 403
 
 Drupal blocks a login after too many failed attempts (flood control). Wait, or ask the site admin to clear the block. Then make sure that the credentials file is correct.
@@ -43,6 +45,37 @@ The error says that Workbench cannot see `field_authority_link` on a vocabulary.
 Workbench reads the fields of a vocabulary from its form display (`core.entity_form_display.taxonomy_term.<vocab>.default`). If the site has no form display for the vocabulary, Workbench sees no fields. Then the terms job fails with `KeyError: 'field_authority_link'`.
 
 The site config must include that form display. Ask the site admin to deploy it. Then press `r`.
+
+## STOPPED - nothing was ingested
+
+The bundle is out of date. Something that it creates is on the site already, usually from an earlier ingest of the same sheet. organise stopped before Workbench started. Nothing changed on the site.
+
+Do not run the bundle again. Open the sheet and check it again. organise leaves out what is on the site, and offers to upload files to items that have none. Then write a new bundle. See [Duplicate check](The-ingest-screen#duplicate-check).
+
+The ingest also stops if organise cannot read the site, or if the credentials file of the site is missing. Try again later, or add the credentials file.
+
+## Media for ... not created
+
+Workbench created the item, but not its media. Often the site firewall blocked the file. Run:
+
+```bash
+organise repair-media <bundle-folder>
+organise ingest <bundle-folder>/repair-media
+```
+
+The first command finds the failed files in the logs, checks them at the firewall and writes a small bundle. The second command adds the files to their items. It does not make the items again.
+
+## The site firewall blocks a file
+
+On prod, the ingest can stop before it starts with "… blocked JPEG(s) can't be uploaded: …: still blocked at quality 95/92/90 (support IDs …) - nothing was ingested". organise could not make a copy of the JPEG that passes. Ask UFV IT for a firewall exclusion. Give them the support IDs.
+
+If the output says "ERROR: the site firewall blocks … (support ID …) - not a JPEG, so not changed", organise cannot fix the file. Only `organise repair-media` checks files that are not JPEGs. Ask UFV IT for a firewall exclusion.
+
+With `waf_reencode = probe-only`, organise does not make copies. The ingest stops with "probe-only: the site firewall blocks … file(s) (listed above) - nothing was ingested". See [Firewall check](Configuration#firewall-check).
+
+## "the site gave no answer to the firewall check 5 times in a row"
+
+The site did not answer. Nothing was ingested. Try again later. To ingest without the check, add `--no-firewall-check`.
 
 ## Files on the site have the full path as their name
 

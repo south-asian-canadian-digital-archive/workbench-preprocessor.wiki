@@ -94,7 +94,7 @@ The footer shows only the keys that you can use now. Press `?` to see all of the
 | `u` | Choose what to change on the items that are already on the site. See [Items already on the site](#items-already-on-the-site). |
 | `?` | Show all the keys. Any key closes the list. |
 | `w` | Write the bundle. |
-| `i` | Write the bundle and ingest it. |
+| `i` | Write the bundle and show the plan. Press `i` again on the plan to start the ingest. See [After you write](#after-you-write). |
 | `Tab`, `l` / `h` | Next view / previous view. |
 | Esc | Stop the check that runs, or go back to the pick screen. |
 
@@ -112,9 +112,21 @@ When you change the rows with `s`, organise uses the sheet and the site data tha
 
 Identifiers are unique. organise does not make an item again if it is already on the site. It skips that row. Thus you can check a sheet again after an ingest stops, and the next ingest continues with the rows that remain.
 
+The check shows one warning with the count, for example:
+
+> 3 of the 6 item(s) are ALREADY ON THE SITE (an earlier ingest) - they are skipped, never created again; 3 will be created (u: update their fields or media instead)
+
+An info line for each item gives its node number. Collections and series that are on the site already also get an info line. organise adds the new items to them.
+
+![Items already on the site](https://raw.githubusercontent.com/south-asian-canadian-digital-archive/workbench-preprocessor/main/docs/screenshots/16-already-on-site.png)
+
 ### Missing media
 
-organise looks at the media of each item that is on the site. If an item has no media and its file is in the files folder, a finding asks: "upload it to them?". Press `y` to upload the file to the item.
+organise looks at the media of each item that is on the site. If an item has no media and its file is in the files folder, a finding asks:
+
+> 1 of the 3 item(s) already on the site have no media at all, and their file is in the files folder (2099_15_01_01_003) - upload it to them? (items that have media are left alone)
+
+Press `y` to upload the file to the item. organise does not upload a file to an item that has media.
 
 organise looks only at items with one file. A compound item has its files on its parts.
 
@@ -127,14 +139,32 @@ Press `u` to open the panel. Select what to change, then press Enter:
 - **Replace their media**: organise uploads the file from the files folder to each item first. Then it deletes the old media and its derivatives. If one upload fails, organise keeps all the old media. Only items with one file, and with the file in the folder, change.
 - **Fields**: organise overwrites each selected field with the value in the sheet. Workbench skips an empty cell, so the field on the site stays as it is. Before the update, organise saves the current values to `g/logs/organise/<bundle>-update-backup-<time>.csv`. You cannot roll back an update, but you can give that file to Workbench to put the old values back.
 
-Press `c` to check again. Then write or ingest as usual. The ingest runs Workbench's `update`, `delete_media_by_node` and `add_media` tasks after the new items.
+The panel says "Nothing chosen = leave them as they are". Your choice is used from the next check.
+
+Press `c` to check again. Then write or ingest as usual. The ingest runs Workbench's `update`, `add_media` and `delete_media` tasks after the new items.
 
 On the command line, use `--update <columns>` (or `--update all`), `--replace-media` and `--add-missing-media`.
 
 ## After you write
 
-The next screen shows the bundle folder. Press `i` to ingest now, or Enter to finish. You can ingest the bundle later with `organise ingest <bundle-folder>`.
+After `w` or `i`, organise writes the bundle. Then it shows the plan. The ingest does not start yet.
+
+![The plan](https://raw.githubusercontent.com/south-asian-canadian-digital-archive/workbench-preprocessor/main/docs/screenshots/17-plan.png)
+
+The plan shows these items:
+
+- the bundle folder and the site
+- "WHAT THE INGEST CREATES (new on the site)": the number of collections, series and files, items, files and terms
+- "ALREADY ON THE SITE (left alone, not created again)": the number of items that organise skips. Below it: how many of these get their fields overwritten, and how many get a file.
+- the rows that organise left out, and the files that no row uses
+- the steps, in sequence
+
+Read the plan. Press `i` to start the ingest. Press Enter to stop. You can ingest the bundle later with `organise ingest <bundle-folder>`.
+
+Before it starts, the ingest reads the site again. See [The ingest screen](The-ingest-screen#steps-of-an-ingest).
 
 ## Prod
 
-The prod site has `confirm = true` in `sacda.toml`. Before organise writes to prod, you must type the site name in full. `--yes` skips this question.
+The prod site has `confirm = true` in `sacda.toml`. Before organise checks a sheet against prod, you must type the site name (`prod`) in full. organise asks when you press Enter on the pick screen, or when you start organise with `--site prod`. If the text is wrong, the status line shows "Not confirmed - type 'prod' exactly".
+
+`organise ingest` asks again for a bundle for prod. With `--plain` and with `organise ingest`, `--yes` skips the question. The screen always asks.

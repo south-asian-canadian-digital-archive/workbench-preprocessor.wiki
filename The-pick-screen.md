@@ -19,7 +19,7 @@ The footer shows only the main keys. Press `?` to see all of them.
 |---|---|
 | ↑ ↓ | Select a sheet. |
 | ← → | Select a site. |
-| Enter | Check the selected sheet against the selected site. |
+| Enter | Check the selected sheet against the selected site. For prod, type `prod` and press Enter first. |
 | `u` | Add a Google Sheets link. organise downloads the sheet immediately. |
 | `x` | Remove the selected Google Sheets link. |
 | `f` | Set the files folder of the selected sheet. See [The files folder box](#the-files-folder-box). |

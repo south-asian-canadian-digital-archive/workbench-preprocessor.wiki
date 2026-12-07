@@ -8,7 +8,7 @@ organise checks each sheet against the live site through JSON:API. It does not c
 |---|---|
 | Site | The site answers. JSON:API is on. The login works. Collections use archival components. |
 | Columns | Each column maps to a field. organise suggests a field for a header that is near a field name (capitals, `_`, no `field_`, typing errors, plurals). |
-| Structure | Identifiers are valid. Each row has a title. No item is on the site already. |
+| Structure | Identifiers are valid. Each row has a title. organise counts the items that are on the site already, and leaves them out. See [Items already on the site](The-review-screen#items-already-on-the-site). |
 | Files | Rows and files pair. The files are in the files folder. The site accepts each extension. No file is a derivative. |
 | Dates | Each date is valid EDTF. |
 | Terms | Each value matches a term on the site, by name or by authority URI. |
@@ -30,13 +30,16 @@ organise changes these common date forms to EDTF:
 
 organise looks for each value in all the vocabularies that the field allows. A new term goes to the vocabulary that `sacda.toml` names for the field.
 
-organise sends all the values of the sheet to the site in one request (`/api/organise/term-matches` in the `sacda_modules` module). The site returns the terms that each value could be, and organise chooses with its own rules. organise does not download the vocabularies. If the site does not have the module, organise downloads the vocabularies, as before.
+organise sends all the values of the sheet to the site in one request (`/api/organise/term-matches` in the `sacda_modules` module). The site returns the terms that each value could be, and organise chooses with its own rules. organise does not download the vocabularies. If the site does not have the module, or the request fails, organise downloads the vocabularies, as before. The progress text says why, for example "the site can't match terms itself (no term-matches endpoint in its sacda_modules yet) - downloading vocabularies instead".
 
 For a new term, organise looks for an authority link:
 
 - for subjects: the LCSH heading
 - for names: the LC name heading
 - for an `sh...` or `n...` identifier in the sheet: the heading of that identifier
+- for a heading in `lcsh_terms`: an identifier in `lcsh_identifier` that names the heading exactly. See [Prepare a spreadsheet](Prepare-a-spreadsheet#columns).
+
+A link from an identifier can also find an existing term: a term on the site with the same link. This happens only when the identifier names the heading exactly.
 
 A new term without a link is information, not a warning. Most SACDA terms have no link.
 

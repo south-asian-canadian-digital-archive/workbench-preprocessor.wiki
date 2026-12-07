@@ -22,9 +22,12 @@ Modules in `sacda-core`:
 | `authority/` | The LC lookups and their disk cache. |
 | `suggest` | "Did you mean" for columns and terms. |
 | `edtf` | Date parsing and fixes. |
-| `site` | Read-only JSON:API client. |
+| `site` | JSON:API client. It only reads, except to delete terms in a rollback. |
 | `bundle` | Writes the bundle. |
-| `run` | Runs Workbench, and stops it. |
+| `run` | Runs Workbench, and stops it. The duplicate check before an ingest. |
+| `rollback` | What an ingest created, and the rollback. |
+| `waf` | The firewall check, the JPEG copies and `organise repair-media`. |
+| `subset` | Part of a sheet (`--only`). |
 | `fixity` | Reads checksum lines from the Workbench logs. |
 | `progress` | Progress messages and cancel. |
 | `sheets` | Google Sheets links and the settings of each sheet. |
