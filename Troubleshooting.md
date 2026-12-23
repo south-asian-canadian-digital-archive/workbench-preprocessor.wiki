@@ -69,11 +69,18 @@ The first command finds the failed files in the logs, checks them at the firewal
 
 ## The site firewall blocks a file
 
-On prod, the ingest can stop before it starts with "… blocked JPEG(s) can't be uploaded: …: still blocked at quality 95/92/90 (support IDs …) - nothing was ingested". organise could not make a copy of the JPEG that passes. Ask UFV IT for a firewall exclusion. Give them the support IDs.
+On prod, the ingest screen can show "… file(s) can't be uploaded". organise could not make a copy of these JPEGs that passes the firewall. Nothing is ingested yet.
+
+- Press `s` to leave out the items with these files and ingest the rest. organise leaves out a compound object with all its parts. An item on the site whose media you replace keeps its old media.
+- Press `q` to stop. Nothing is ingested.
+
+`blocked-files.csv` in the bundle folder lists the files that are left out, with their support IDs. Ask UFV IT for a firewall exclusion. Give them the support IDs. Then check the sheet again to add the items.
+
+To leave the files out without a question, add `--skip-blocked`. When organise does not run in a terminal and you do not use this option, the ingest stops with "nothing was ingested: … blocked file(s) can't be uploaded".
 
 If the output says "ERROR: the site firewall blocks … (support ID …) - not a JPEG, so not changed", organise cannot fix the file. Only `organise repair-media` checks files that are not JPEGs. Ask UFV IT for a firewall exclusion.
 
-With `waf_reencode = probe-only`, organise does not make copies. The ingest stops with "probe-only: the site firewall blocks … file(s) (listed above) - nothing was ingested". See [Firewall check](Configuration#firewall-check).
+With `waf_reencode = probe-only`, organise does not make copies. It asks the same question about each blocked file. See [Firewall check](Configuration#firewall-check).
 
 ## "the site gave no answer to the firewall check 5 times in a row"
 
@@ -99,10 +106,6 @@ organise ingest <bundle-folder>/repair-media
 ```
 
 The first command finds the failed files in the logs, checks them at the firewall, and saves blocked JPEGs again. The second command adds the files to their items. If the firewall blocks a file that is not a JPEG, organise shows its support ID. Send the support ID to UFV IT and ask for a firewall exclusion.
-
-## "the site firewall still blocks ... JPEG(s)"
-
-organise saved the JPEG again at quality 95, 92 and 90, and the firewall blocked each copy. Nothing was ingested. Send the support IDs from the message to UFV IT and ask for a firewall exclusion. organise does not upload the original file in place of a copy.
 
 ## The ingest stopped partway
 

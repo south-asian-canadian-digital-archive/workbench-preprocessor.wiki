@@ -16,7 +16,8 @@ organise writes the bundle to `ingest-<collection>-<site>/`, next to the sheet. 
 | `delete-old-media.csv` and its config | The old media of items whose media organise replaces. This step runs last, and only if every upload worked. |
 | `skipped-rows.csv` | The rows that organise skipped, with the reason. |
 | `unmatched-files.csv` | The files that no row uses. |
-| `reencoded/` | Copies of the JPEGs that the firewall blocked, saved again. The CSVs name these copies. `reencoded/manifest.csv` lists each original and its copy, with md5 checksums, the quality and the support IDs. The original files do not change. |
+| `blocked-files.csv` | The files of the items that organise left out because the site firewall blocks a file: identifier (or node ID), file, reason and support IDs. |
+| `reencoded/` | Copies of the JPEGs that the firewall blocked. The CSVs name these copies. `reencoded/manifest.csv` lists each original and its copy, with md5 checksums, the quality (`lossless`, or 95, 92 or 90) and the support IDs. The original files do not change. |
 | `repair-media/` | A bundle from `organise repair-media`: files that failed to upload, by node ID. |
 
 The `field_authority_link` column is in a terms CSV only when one or more terms have a link.

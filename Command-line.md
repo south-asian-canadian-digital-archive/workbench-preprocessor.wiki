@@ -32,6 +32,7 @@ With no arguments in a terminal, organise opens the [pick screen](The-pick-scree
 | `--plain` | Do not open the screen. Print the report, and write the bundle if no problem remains. |
 | `--ingest` | Ingest the bundle after organise writes it. |
 | `--no-firewall-check` | Do not do the [firewall check](Configuration#firewall-check) of the JPEGs before the ingest. |
+| `--skip-blocked` | If the firewall blocks a file and organise cannot fix it, leave out its item and ingest the rest. Do not ask. `blocked-files.csv` in the bundle folder lists the files. |
 | `--yes` | Do not ask to type the site name for prod. Only with `--plain`: the screen always asks. |
 | `--files-by-identifier` | Ignore the file column. Each access file is `<identifier>.<ext>`. |
 | `--only <SPEC>` | Use only some rows. See [Part of a sheet](The-pick-screen#part-of-a-sheet). |
@@ -52,6 +53,7 @@ With no arguments in a terminal, organise opens the [pick screen](The-pick-scree
 |---|---|
 | `--check-only` | Run only the Workbench checks. Workbench writes nothing to the site. The firewall check does not run. |
 | `--no-firewall-check` | Do not do the [firewall check](Configuration#firewall-check) of the JPEGs. |
+| `--skip-blocked` | If the firewall blocks a file and organise cannot fix it, leave out its item and ingest the rest. Do not ask. `blocked-files.csv` in the bundle folder lists the files. |
 | `--yes` | Do not ask before the ingest: no y/N question, and no site name for prod. |
 | `--g <DIR>` | The path to the `g/` folder. |
 

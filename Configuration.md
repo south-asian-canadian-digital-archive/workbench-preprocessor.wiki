@@ -49,7 +49,7 @@ organise looks for existing terms in all vocabularies that the field allows. `vo
 
 ### Firewall check
 
-The firewall in front of prod (F5 Distributed Cloud) blocks some JPEG files. The firewall finds a pattern in the image data. The pattern is not in the metadata. When the firewall blocks a file, Workbench creates the item without its media.
+The firewall in front of prod (F5 Distributed Cloud) blocks some JPEG files. The firewall mistakes some bytes for a Windows command (`;sc`). JPEG data is almost random, so these bytes are there by chance. When the firewall blocks a file, Workbench creates the item without its media.
 
 `waf_reencode` tells organise what to do before an ingest:
 
@@ -65,8 +65,8 @@ How the check works:
 
 1. organise sends the JPEG to the same address as Workbench: `/file/upload/media/image/field_media_image`. It does not send a login, so Drupal does not save the file.
 2. If the answer is the block page of the firewall, the JPEG is blocked. organise records the support ID of the block page.
-3. organise saves the JPEG again at quality 95 into `reencoded/` in the bundle folder. It copies all metadata (EXIF, XMP, ICC profile, IPTC, comments) without a change. It does not turn the image. Then it sends the copy.
-4. If the firewall blocks the copy, organise tries quality 92 and then 90. If the firewall blocks all three copies, the ingest stops before it starts. organise never uploads the original file in place of a copy.
+3. organise makes a lossless copy without those bytes in `reencoded/` in the bundle folder. The copy has the same pixels and the same metadata (EXIF, XMP, ICC profile, IPTC, comments). Only the compression codes are different. If a thumbnail in the metadata has those bytes, organise changes its codes too. Then organise sends the copy. If the firewall blocks it, organise tries a second lossless copy.
+4. If the firewall blocks both lossless copies, organise saves the JPEG again at quality 95, then 92, then 90. It does this also for a JPEG that cannot have a lossless copy, for example a progressive JPEG. If the firewall blocks all the copies, organise asks before it ingests anything: leave out the items with these files, or stop. `--skip-blocked` leaves them out without a question. organise never uploads the original file in place of a copy.
 5. The bundle CSVs then name the copy. `reencoded/manifest.csv` records the original, the copy, the md5 checksum of each, the quality and the support IDs.
 
 organise sends only JPEG files. organise can fix only JPEG files, and it must send all of a file for the check. Other files that the firewall blocks fail in the ingest. Use `organise repair-media` for them (see [Command line](Command-line)).

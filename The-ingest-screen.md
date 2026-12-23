@@ -7,7 +7,7 @@ The ingest screen opens when you press `i`, use `--ingest` or run `organise inge
 organise runs Workbench for each step in `bundle.toml`:
 
 1. The duplicate check. See [Duplicate check](#duplicate-check).
-2. The [firewall check](Configuration#firewall-check) of the JPEGs, on sites that have `waf_reencode`. If a JPEG stays blocked, the ingest stops here.
+2. The [firewall check](Configuration#firewall-check) of the JPEGs, on sites that have `waf_reencode`. If a JPEG stays blocked, organise asks what to do before it ingests anything: `s` leaves out the items with these files and ingests the rest, `q` stops. See [Troubleshooting](Troubleshooting#the-site-firewall-blocks-a-file).
 3. Workbench `--check` on each step. If a check fails, Workbench writes nothing to the site.
 4. One terms job for each vocabulary with new terms.
 5. The components job. The items job runs as its secondary task.
